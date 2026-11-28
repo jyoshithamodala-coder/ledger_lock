@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+node_modules/
+dist/
+*.db
+*.sqlite3
+*.pem
+*.key
+*.p12
+*.pfx
+*service-account*.json
+application_default_credentials.json
+evidence/private/
