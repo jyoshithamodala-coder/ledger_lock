@@ -9,7 +9,7 @@ from .security import current_role,require_role
 from .signing import get_signer
 from .auditlog import emit
 app=FastAPI(title="LedgerLock API",version="1.0.0")
-app.add_middleware(CORSMiddleware,allow_origins=["http://localhost:5173"],allow_credentials=False,allow_methods=["GET","POST"],allow_headers=["Content-Type","X-Demo-Role"])
+app.add_middleware(CORSMiddleware,allow_origins=["http://localhost:5173","https://ledger-lock-2.onrender.com"],allow_credentials=False,allow_methods=["GET","POST"],allow_headers=["Content-Type","X-Demo-Role"])
 @app.middleware("http")
 async def request_id(request:Request,call_next):
     request.state.request_id=str(uuid4()); response=await call_next(request); response.headers["X-Request-ID"]=request.state.request_id; return response
